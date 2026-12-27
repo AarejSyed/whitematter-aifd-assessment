@@ -7,7 +7,9 @@ authors = [
     { name = "AarejSyed", email = "159865376+AarejSyed@users.noreply.github.com" }
 ]
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "mcp[cli]>=2.4.1",
+]
 
 [project.scripts]
 task-1-mcp-server = "task_1_mcp_server:main"
