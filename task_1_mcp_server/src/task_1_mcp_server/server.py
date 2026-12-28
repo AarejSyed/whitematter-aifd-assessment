@@ -32,6 +32,8 @@ mcp = MCPServer("Task 1 MCP Server")
 @mcp.tool()
 def get_customer_record(customer_id: CustomerIdString) -> CustomerResponse:
     """Retrieve a customer record by ID."""
+
+    logger.info(f"Retrieving customer record for ID {customer_id}")
     
     # Retrieve customer record from the mock database
     customer = get_customer_record_by_string_id(customer_id)
@@ -51,6 +53,8 @@ def trigger_refund(
     reason: RefundReason
 ) -> RefundResponse:
     """Trigger a refund for a customer."""
+
+    logger.info(f"Triggering refund for customer ID {customer_id} with amount {amount} and reason '{reason}'")
     
     # Retrieve customer record from the mock database
     customer = get_customer_record_by_string_id(customer_id)
