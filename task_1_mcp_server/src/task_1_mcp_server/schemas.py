@@ -2,40 +2,105 @@ from typing import Annotated, Literal
 
 from pydantic import BaseModel, Field, StringConstraints
 
+# Data types with custom restrictions
+
 CustomerId = Annotated[
-    str,
-    Field(pattern=r"^CUST-\d{5}$", description="A customer ID with format CUST-XXXXX."),
+    int,
+    Field(
+        gt=0,
+        le=99999,
+        description="Unique customer record ID; must be a positive integer of five digits or less."
+    )
 ]
 
-CustomerName = Annotated[str, StringConstraints(min_length=1, strip_whitespace=True)]
+CustomerIdString = Annotated[
+    str,
+    Field(
+        pattern=r"^CUST-\d{5}$",
+        description="Unique customer ID string of format CUST-XXXXX."
+    ),
+]
+
+CustomerName = Annotated[
+    str,
+    StringConstraints(
+        min_length=1,
+        strip_whitespace=True
+    ),
+    Field(
+        description="Non-empty string representing a customer's name."
+    )
+]
 
 PositiveAmount = Annotated[
-    float, Field(gt=0, description="A positive floating point quantity.")
+    float,
+    Field(
+        gt=0,
+        description="Positive floating point quantity."
+    )
 ]
 
 NonNegativeAmount = Annotated[
-    float, Field(ge=0, description="A non-negative floating point quantity.")
+    float,
+    Field(
+        ge=0,
+        description="Non-negative floating point quantity."
+    )
+]
+
+RefundId = Annotated[
+    int,
+    Field(
+        gt=0,
+        description="Unique refund record ID."
+    )
 ]
 
 RefundReason = Annotated[
     str,
-    Field(
+    StringConstraints(
         min_length=10,
-        description="A reason for a refund; must be at least 10 characters long.",
+        strip_whitespace=True
     ),
+    Field(
+        description="Reason for a refund; must be at least 10 characters long.",
+    )
 ]
 
-RefundStatus = Literal["Processed", "Failed"]
+RefundStatus = Annotated[
+    Literal["Processed", "Failed"],
+    Field(
+        description="Status of a refund request; must be either 'Processed' or 'Failed'."
+    )
+]
 
+
+# Database record models
 
 class CustomerRecord(BaseModel):
-    customer_id: CustomerId
+    id: CustomerId
     name: CustomerName
     balance: NonNegativeAmount
 
 
 class RefundRecord(BaseModel):
-    customer_id: CustomerId
+    id: RefundId
+    customer: CustomerRecord
+    amount: PositiveAmount
+    reason: RefundReason
+    status: RefundStatus
+
+
+# MCP tool response models
+
+class CustomerResponse(BaseModel):
+    id: CustomerIdString
+    name: CustomerName
+    balance: NonNegativeAmount
+
+
+class RefundResponse(BaseModel):
+    customer_id: CustomerIdString
     amount: PositiveAmount
     reason: RefundReason
     status: RefundStatus

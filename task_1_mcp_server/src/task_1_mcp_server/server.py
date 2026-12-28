@@ -2,31 +2,46 @@ from mcp.server import MCPServer
 
 from task_1_mcp_server.src.task_1_mcp_server.schemas import (
     CustomerId,
-    CustomerRecord,
+    CustomerIdString,
+    CustomerResponse,
     PositiveAmount,
     RefundReason,
-    RefundRecord,
+    RefundResponse,
 )
 
 mcp = MCPServer("Task 1 MCP Server")
 
 
 @mcp.tool()
-def get_customer_record(customer_id: CustomerId) -> CustomerRecord:
+def get_customer_record(customer_id: CustomerIdString) -> CustomerResponse:
     """Retrieve a customer record by ID."""
+    
     # Placeholder implementation
-    return CustomerRecord(customer_id=customer_id, name="John Doe", balance=51.0)
+    return CustomerResponse(
+        id=customer_id,
+        name="John Doe",
+        balance=51.0
+    )
 
 
 @mcp.tool()
 def trigger_refund(
-    customer_id: CustomerId, amount: PositiveAmount, reason: RefundReason
-) -> RefundRecord:
+    customer_id: CustomerIdString,
+    amount: PositiveAmount,
+    reason: RefundReason
+) -> RefundResponse:
     """Trigger a refund for a customer."""
+    
     # Placeholder implementation
-    return RefundRecord(
+    return RefundResponse(
         customer_id=customer_id,
         amount=amount,
         reason=reason,
         status="Processed"
     )
+
+
+def raw_customer_id_to_string(raw_customer_id: CustomerId) -> CustomerIdString:
+    """Convert a CustomerId to a string representation."""
+    
+    return f"CUST-{raw_customer_id:05d}"
