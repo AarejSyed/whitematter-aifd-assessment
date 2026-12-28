@@ -75,6 +75,20 @@ RefundStatus = Annotated[
 ]
 
 
+# Helper methods
+
+def raw_customer_id_to_string(raw_customer_id: CustomerId) -> CustomerIdString:
+    """Convert a CustomerId to a string representation."""
+    
+    return f"CUST-{raw_customer_id:05d}"
+
+
+def string_to_raw_customer_id(customer_id_str: CustomerIdString) -> CustomerId:
+    """Convert a string representation of a customer ID back to a CustomerId."""
+    
+    return int(customer_id_str.split("-")[1])
+
+
 # Database record models
 
 class CustomerRecord(BaseModel):
