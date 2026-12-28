@@ -1,11 +1,13 @@
-from typing import Annotated
+from typing import Annotated, Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, StringConstraints
 
 CustomerId = Annotated[
     str,
     Field(pattern=r"^CUST-\d{5}$", description="A customer ID with format CUST-XXXXX."),
 ]
+
+CustomerName = Annotated[str, StringConstraints(min_length=1, strip_whitespace=True)]
 
 PositiveAmount = Annotated[
     float, Field(gt=0, description="A positive floating point quantity.")
@@ -23,18 +25,12 @@ RefundReason = Annotated[
     ),
 ]
 
-RefundStatus = Annotated[
-    str,
-    Field(
-        regex=r"^(Processed|Failed)$",
-        description="The status of a refund; must be one of 'Processed' or 'Failed'.",
-    ),
-]
+RefundStatus = Literal["Processed", "Failed"]
 
 
 class CustomerRecord(BaseModel):
     customer_id: CustomerId
-    name: str
+    name: CustomerName
     balance: NonNegativeAmount
 
 
