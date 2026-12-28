@@ -1,3 +1,6 @@
+import logging
+import sys
+
 from mcp.server import MCPServer
 from repository import add_new_refund_record, get_customer_record_by_id
 from schemas import (
@@ -10,6 +13,14 @@ from schemas import (
     raw_customer_id_to_string,
     string_to_raw_customer_id,
 )
+
+# Set up logging and route to stderr; MCP server uses stdout for responses
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
+    stream=sys.stderr
+)
+logger = logging.getLogger(__name__)
 
 mcp = MCPServer("Task 1 MCP Server")
 
@@ -60,3 +71,9 @@ def get_customer_record_by_string_id(customer_id_str: CustomerIdString) -> Custo
     
     # Retrieve customer record from the mock database
     return get_customer_record_by_id(customer_id)
+
+
+if __name__ == "__main__":
+    # Start the MCP server and use stdio transport
+    logger.info("Starting Task 1 MCP Server...")
+    mcp.run(transport="stdio")
