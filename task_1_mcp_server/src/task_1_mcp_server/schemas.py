@@ -16,8 +16,8 @@ CustomerId = Annotated[
 CustomerIdString = Annotated[
     str,
     Field(
-        pattern=r"^CUST-(?!00000)\d{5}$",
-        description="Unique customer ID string of format CUST-XXXXX."
+        pattern=r"^CUST-(?:0000[1-9]|000[1-9]\d|00[1-9]\d{2}|0[1-9]\d{3}|[1-9]\d{4})$",
+        description="Unique customer ID string of format CUST-XXXXX (CUST-00001 to CUST-99999).",
     ),
 ]
 
