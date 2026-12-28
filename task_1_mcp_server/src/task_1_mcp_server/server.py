@@ -2,8 +2,12 @@ import logging
 import sys
 
 from mcp.server import MCPServer
-from repository import add_new_refund_record, get_customer_record_by_id
-from schemas import (
+
+from task_1_mcp_server.repository import (
+    add_new_refund_record,
+    get_customer_record_by_id,
+)
+from task_1_mcp_server.schemas import (
     CustomerIdString,
     CustomerRecord,
     CustomerResponse,

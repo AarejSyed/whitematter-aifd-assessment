@@ -1,5 +1,5 @@
-from database import customer_database, refund_database
-from schemas import (
+from task_1_mcp_server.database import customer_database, refund_database
+from task_1_mcp_server.schemas import (
     CustomerId,
     CustomerRecord,
     PositiveAmount,

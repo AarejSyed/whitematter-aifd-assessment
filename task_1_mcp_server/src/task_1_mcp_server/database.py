@@ -1,4 +1,4 @@
-from schemas import CustomerRecord, RefundRecord
+from task_1_mcp_server.schemas import CustomerRecord, RefundRecord
 
 # Simplified mock database of customer records
 customer_database: dict[int, CustomerRecord] = {
